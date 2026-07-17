@@ -8,19 +8,19 @@ function Projects() {
   return (
     <section id={SECTION_IDS.projects} className="section-shell">
       <ScrollReveal variant="zoom-in">
-      <div className="section-container">
-        <SectionTitle
-          eyebrow="Projects"
-          title="Selected work that shows design, logic, and full-stack thinking."
-          description="Swap the placeholder links and screenshots with your real work and this section is ready for portfolio reviews."
-        />
+        <div className="section-container">
+          <SectionTitle
+            eyebrow="Projects"
+            title="Selected work that shows design, logic, and full-stack thinking."
+            description="Swap the placeholder links and screenshots with your real work and this section is ready for portfolio reviews."
+          />
 
-        <div className="grid gap-6 xl:grid-cols-3">
-          {projectsData.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
+          <div className="grid gap-6 xl:grid-cols-4">
+            {projectsData.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
         </div>
-      </div>
       </ScrollReveal>
     </section>
   );

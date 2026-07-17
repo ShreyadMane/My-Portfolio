@@ -33,6 +33,17 @@ const projectsData = [
     githubLink:
       "https://github.com/CodeFisrt/punch-pandav/tree/Team_Yudhishthira",
   },
+  {
+    id: 4,
+    title: "NexCRM",
+    description:
+      "A modern Customer Relationship Management (CRM) portal featuring a sleek login interface, dynamic dashboard, and streamlined data management workflows.",
+    outcome: "Enhanced user engagement with a premium interface tailored for business needs.",
+    image: "/images/awards/project-4.png",
+    techStack: ["React", "Tailwind CSS", "Vite"],
+    liveLink: "https://crm-portal-sigma-gilt.vercel.app/",
+    githubLink: "#",
+  },
 ];
 
 export default projectsData;
