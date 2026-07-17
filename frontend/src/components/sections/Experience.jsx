@@ -1,11 +1,13 @@
 import experienceData from "../../data/experienceData";
 import { SECTION_IDS } from "../../utils/constants";
+import ScrollReveal from "../common/ScrollReveal";
 import ExperienceMilestoneCard from "../cards/ExperienceMilestoneCard";
 import SectionTitle from "../common/SectionTitle";
 
 function Experience() {
   return (
     <section id={SECTION_IDS.experience} className="section-shell">
+      <ScrollReveal variant="fade-left">
       <div className="section-container">
         <SectionTitle
           eyebrow="Experience"
@@ -23,6 +25,7 @@ function Experience() {
           ))}
         </div>
       </div>
+      </ScrollReveal>
     </section>
   );
 }

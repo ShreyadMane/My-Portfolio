@@ -1,6 +1,19 @@
 @import "tailwindcss";
 @plugin "daisyui" {
-  themes: emerald --default, dim --prefersdark;
+  themes: dim --default;
+}
+
+@theme {
+  --color-bg: #111631;
+  --color-surface: #1A2042;
+  --color-ink: #E8ECF4;
+  --color-ink-muted: #7B85A0;
+  --color-accent: #8B5CF6;
+  --color-accent-ghost: #1E1B4B;
+  --color-accent-secondary: #06B6D4;
+
+  --font-display: "Outfit", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
 }
 
 @layer base {
@@ -10,19 +23,13 @@
 
   body {
     margin: 0;
-    background:
-      radial-gradient(circle at top left, rgba(45, 212, 191, 0.18), transparent 28%),
-      radial-gradient(circle at top right, rgba(14, 165, 233, 0.18), transparent 24%),
-      linear-gradient(180deg, rgba(248, 250, 252, 0.96), rgba(236, 253, 245, 0.9));
-    color: oklch(var(--bc));
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
   }
 
-  html[data-theme="dim"] body {
-    background:
-      radial-gradient(circle at top left, rgba(45, 212, 191, 0.18), transparent 26%),
-      radial-gradient(circle at top right, rgba(14, 165, 233, 0.18), transparent 26%),
-      linear-gradient(180deg, rgba(9, 12, 20, 0.98), rgba(2, 6, 14, 1));
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: var(--font-display);
   }
 
   * {
@@ -40,7 +47,7 @@
   }
 
   .section-shell {
-    @apply relative overflow-hidden px-4 py-20 sm:px-6 lg:px-8;
+    @apply relative overflow-hidden px-4 py-10 sm:px-6 lg:px-8;
   }
 
   .section-container {
@@ -48,7 +55,7 @@
   }
 
   .surface-panel {
-    @apply border border-base-300/70 bg-base-100/75 shadow-xl backdrop-blur transition duration-500;
+    @apply border border-white/10 bg-surface/75 shadow-xl backdrop-blur transition duration-500;
   }
 
   .section-grid {
@@ -56,7 +63,7 @@
   }
 
   .pill {
-    @apply badge badge-lg border-none bg-primary/12 px-4 py-3 text-primary;
+    @apply badge badge-lg border-none bg-accent/12 px-4 py-3 text-accent;
   }
 
   .hero-shell {
@@ -68,15 +75,16 @@
   }
 
   .hero-chip {
-    @apply rounded-full border border-primary/20 bg-base-100/80 px-4 py-2 text-sm font-medium text-base-content/75 shadow-lg backdrop-blur;
+    @apply rounded-full border border-accent/20 bg-surface/80 px-4 py-2 text-sm font-medium text-ink-muted shadow-lg backdrop-blur;
   }
 
   .hero-stat {
-    @apply rounded-[1.5rem] border border-base-300/70 bg-base-100/70 p-5 shadow-xl backdrop-blur;
+    @apply rounded-[1.5rem] border border-white/10 bg-surface/70 p-5 shadow-xl backdrop-blur;
   }
 
   .hero-stage {
-    @apply relative isolate min-h-[720px] overflow-hidden rounded-[2.75rem] border border-white/10 bg-slate-950 px-6 py-8 shadow-[0_30px_120px_rgba(15,23,42,0.35)];
+    @apply relative isolate min-h-[720px] overflow-hidden rounded-[2.75rem] border border-white/10 px-6 py-8 shadow-[0_30px_120px_rgba(10,14,26,0.5)];
+    background: #0D1229;
     animation: fade-up 1s ease-out both;
   }
 
@@ -84,11 +92,11 @@
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      linear-gradient(rgba(139, 92, 246, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139, 92, 246, 0.06) 1px, transparent 1px);
     background-size: 52px 52px;
     mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 88%);
-    opacity: 0.22;
+    opacity: 0.25;
   }
 
   .hero-glow {
@@ -103,14 +111,14 @@
     inset: 12% auto auto -8%;
     width: 220px;
     height: 220px;
-    background: rgba(45, 212, 191, 0.22);
+    background: rgba(139, 92, 246, 0.25);
   }
 
   .hero-glow-right {
     inset: auto -10% 8% auto;
     width: 260px;
     height: 260px;
-    background: rgba(96, 165, 250, 0.22);
+    background: rgba(6, 182, 212, 0.22);
   }
 
   .hero-line {
@@ -120,11 +128,11 @@
     right: 38%;
     width: 0.4rem;
     border-radius: 9999px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(45, 212, 191, 0.8), rgba(255, 255, 255, 0.98));
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(139, 92, 246, 0.85), rgba(6, 182, 212, 0.7), rgba(255, 255, 255, 0.95));
     box-shadow:
-      0 0 35px rgba(255, 255, 255, 0.7),
-      0 0 70px rgba(45, 212, 191, 0.4);
-    opacity: 0.95;
+      0 0 35px rgba(139, 92, 246, 0.6),
+      0 0 70px rgba(139, 92, 246, 0.3);
+    opacity: 0.9;
   }
 
   .hero-orbit {
@@ -134,7 +142,7 @@
     width: 22rem;
     height: 22rem;
     border-radius: 9999px;
-    border: 1px solid rgba(148, 163, 184, 0.2);
+    border: 1px solid rgba(139, 92, 246, 0.2);
     animation: spin-slow 18s linear infinite;
   }
 
@@ -147,8 +155,8 @@
     height: 0.85rem;
     margin-left: -0.425rem;
     border-radius: 9999px;
-    background: linear-gradient(135deg, #67e8f9, #f8fafc);
-    box-shadow: 0 0 18px rgba(103, 232, 249, 0.85);
+    background: linear-gradient(135deg, #8B5CF6, #06B6D4);
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.85);
   }
 
   .hero-orbit-delayed {
@@ -167,7 +175,7 @@
   }
 
   .hero-portrait-frame {
-    @apply relative h-full w-full overflow-hidden rounded-[2.25rem] border border-white/10 bg-gradient-to-b from-slate-900 via-slate-950 to-black;
+    @apply relative h-full w-full overflow-hidden rounded-[2.25rem] border border-white/10 bg-gradient-to-b from-[#1A2042] via-[#111631] to-[#0D1229];
   }
 
   .hero-portrait-image {
@@ -179,12 +187,12 @@
   .hero-portrait-fallback {
     @apply flex h-full flex-col items-center justify-center px-6 text-white;
     background:
-      radial-gradient(circle at 50% 24%, rgba(96, 165, 250, 0.2), transparent 24%),
-      linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(2, 6, 23, 1));
+      radial-gradient(circle at 50% 24%, rgba(139, 92, 246, 0.2), transparent 24%),
+      linear-gradient(180deg, rgba(17, 22, 49, 0.98), rgba(13, 18, 41, 1));
   }
 
   .hero-avatar-core {
-    @apply flex h-32 w-32 items-center justify-center rounded-full border border-primary/30 bg-white/6 text-4xl font-black text-white shadow-[0_0_40px_rgba(45,212,191,0.18)];
+    @apply flex h-32 w-32 items-center justify-center rounded-full border border-accent/30 bg-white/6 text-4xl font-black text-white shadow-[0_0_40px_rgba(139,92,246,0.18)];
   }
 
   .hero-insight {
@@ -207,11 +215,12 @@
   }
 
   .hero-insight-icon {
-    @apply flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 text-primary;
+    @apply flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 text-accent;
   }
 
   .floating-chip {
-    @apply absolute z-20 rounded-full border border-white/12 bg-slate-900/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-white/80 shadow-xl backdrop-blur;
+    @apply absolute z-20 rounded-full border border-white/12 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-white/80 shadow-xl backdrop-blur;
+    background: rgba(26, 32, 66, 0.85);
     animation: drift 9s ease-in-out infinite;
   }
 
@@ -233,12 +242,12 @@
   }
 
   .project-card {
-    @apply overflow-hidden border border-base-300/70 bg-base-100/75 shadow-xl backdrop-blur transition duration-500;
+    @apply overflow-hidden border border-white/10 bg-surface/75 shadow-xl backdrop-blur transition duration-500;
   }
 
   .project-card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+    box-shadow: 0 24px 60px rgba(10, 14, 26, 0.25);
   }
 
   .project-card-image {
@@ -250,7 +259,7 @@
   }
 
   .skill-card {
-    @apply relative overflow-hidden border border-base-300/70 bg-base-100/75 shadow-xl backdrop-blur transition duration-500;
+    @apply relative overflow-hidden border border-white/10 bg-surface/75 shadow-xl backdrop-blur transition duration-500;
   }
 
   .skill-card::after {
@@ -260,12 +269,12 @@
     width: 9rem;
     height: 9rem;
     border-radius: 9999px;
-    background: radial-gradient(circle, rgba(45, 212, 191, 0.18), transparent 68%);
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.18), transparent 68%);
     pointer-events: none;
   }
 
   .timeline-card {
-    @apply relative overflow-hidden border border-base-300/70 bg-base-100/75 shadow-xl backdrop-blur transition duration-500;
+    @apply relative overflow-hidden border border-white/10 bg-surface/75 shadow-xl backdrop-blur transition duration-500;
   }
 
   .timeline-card::before {
@@ -276,7 +285,7 @@
     bottom: 1.5rem;
     width: 0.32rem;
     border-radius: 9999px;
-    background: linear-gradient(180deg, rgba(45, 212, 191, 1), rgba(96, 165, 250, 1));
+    background: linear-gradient(180deg, rgba(139, 92, 246, 1), rgba(6, 182, 212, 1));
   }
 
   .experience-timeline {
@@ -290,7 +299,7 @@
     top: 0.5rem;
     bottom: 0.5rem;
     width: 2px;
-    background: linear-gradient(180deg, rgba(59, 130, 246, 0.22), rgba(148, 163, 184, 0.22));
+    background: linear-gradient(180deg, rgba(139, 92, 246, 0.22), rgba(6, 182, 212, 0.22));
   }
 
   .experience-milestone {
@@ -314,52 +323,52 @@
     height: 1.25rem;
     margin-top: 0.35rem;
     border-radius: 9999px;
-    background: rgb(100 116 139);
+    background: rgb(75 85 120);
     box-shadow: 0 0 0 8px color-mix(in oklab, oklch(var(--b1)) 92%, transparent);
   }
 
   .experience-dot-active {
-    background: rgb(37 99 235);
+    background: rgb(139 92 246);
     box-shadow:
       0 0 0 8px color-mix(in oklab, oklch(var(--b1)) 92%, transparent),
-      0 0 22px rgba(37, 99, 235, 0.42);
+      0 0 22px rgba(139, 92, 246, 0.42);
   }
 
   .experience-card {
-    @apply rounded-[2rem] border border-base-300/80 bg-base-100 px-6 py-8 shadow-[0_20px_55px_rgba(15,23,42,0.08)] transition duration-300 sm:px-10;
+    @apply rounded-[2rem] border border-white/10 bg-surface/75 px-6 py-8 shadow-[0_20px_55px_rgba(10,14,26,0.15)] transition duration-300 sm:px-10;
   }
 
   .experience-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 24px 65px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 24px 65px rgba(10, 14, 26, 0.2);
   }
 
   .experience-period-pill {
-    @apply inline-flex w-fit items-center gap-3 rounded-full bg-base-200 px-5 py-3 text-sm font-medium text-primary sm:text-base;
+    @apply inline-flex w-fit items-center gap-3 rounded-full bg-surface/50 px-5 py-3 text-sm font-medium text-accent sm:text-base;
   }
 
   .experience-meta-pill {
-    @apply inline-flex items-center gap-2 rounded-full bg-base-200 px-4 py-2 text-sm font-semibold uppercase tracking-[0.14em] text-base-content/55;
+    @apply inline-flex items-center gap-2 rounded-full bg-surface/50 px-4 py-2 text-sm font-semibold uppercase tracking-[0.14em] text-ink-muted/80;
   }
 
   .award-card {
-    @apply border border-base-300/80 bg-base-100 shadow-[0_20px_55px_rgba(15,23,42,0.08)] transition duration-300;
+    @apply border border-white/10 bg-surface/75 shadow-[0_20px_55px_rgba(10,14,26,0.15)] transition duration-300;
   }
 
   .award-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 24px 65px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 24px 65px rgba(10, 14, 26, 0.2);
   }
 
   .award-media {
-    @apply relative h-64 overflow-hidden bg-base-200;
+    @apply relative h-64 overflow-hidden bg-surface/50;
   }
 
   .award-media::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, transparent 0%, rgba(15, 23, 42, 0.08) 100%);
+    background: linear-gradient(180deg, transparent 0%, rgba(10, 14, 26, 0.12) 100%);
     pointer-events: none;
   }
 
@@ -374,22 +383,22 @@
   .award-image-fallback {
     @apply flex h-full flex-col items-center justify-center px-6 text-center;
     background:
-      radial-gradient(circle at top, rgba(45, 212, 191, 0.18), transparent 28%),
-      linear-gradient(180deg, rgba(248, 250, 252, 0.96), rgba(240, 253, 250, 0.92));
+      radial-gradient(circle at top, rgba(139, 92, 246, 0.18), transparent 28%),
+      linear-gradient(180deg, rgba(232, 236, 244, 0.96), rgba(230, 240, 250, 0.92));
   }
 
   html[data-theme="dim"] .award-image-fallback {
     background:
-      radial-gradient(circle at top, rgba(45, 212, 191, 0.18), transparent 28%),
-      linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(2, 6, 23, 1));
+      radial-gradient(circle at top, rgba(139, 92, 246, 0.18), transparent 28%),
+      linear-gradient(180deg, rgba(17, 22, 49, 0.98), rgba(13, 18, 41, 1));
   }
 
   .award-image-icon {
-    @apply flex h-16 w-16 items-center justify-center rounded-full bg-primary/12 text-2xl text-primary;
+    @apply flex h-16 w-16 items-center justify-center rounded-full bg-accent/12 text-2xl text-accent;
   }
 
   .award-year-pill {
-    @apply inline-flex w-fit items-center gap-3 rounded-full bg-base-200 px-5 py-3 text-sm font-medium text-primary sm:text-base;
+    @apply inline-flex w-fit items-center gap-3 rounded-full bg-surface/50 px-5 py-3 text-sm font-medium text-accent sm:text-base;
   }
 }
 

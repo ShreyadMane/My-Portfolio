@@ -1,11 +1,13 @@
 import projectsData from "../../data/projectsData";
 import { SECTION_IDS } from "../../utils/constants";
+import ScrollReveal from "../common/ScrollReveal";
 import ProjectCard from "../cards/ProjectCard";
 import SectionTitle from "../common/SectionTitle";
 
 function Projects() {
   return (
     <section id={SECTION_IDS.projects} className="section-shell">
+      <ScrollReveal variant="zoom-in">
       <div className="section-container">
         <SectionTitle
           eyebrow="Projects"
@@ -19,6 +21,7 @@ function Projects() {
           ))}
         </div>
       </div>
+      </ScrollReveal>
     </section>
   );
 }

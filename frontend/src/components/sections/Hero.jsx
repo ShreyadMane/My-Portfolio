@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaArrowRight, FaCode, FaDownload, FaTerminal } from "react-icons/fa6";
+import { FaCode, FaTerminal } from "react-icons/fa6";
 import profileData from "../../data/profileData";
 import { SECTION_IDS } from "../../utils/constants";
 
@@ -11,18 +11,16 @@ function Hero() {
       <div className="section-container">
         <div className="hero-shell">
           <div className="hero-copy space-y-8">
-            <span className="pill">JavaScript + MERN Portfolio</span>
+            <span className="pill">Full Stack Developer · MERN</span>
             <div className="space-y-5">
-              <p className="text-sm font-semibold uppercase tracking-[0.35em] text-primary">
+              <p className="text-sm font-semibold uppercase tracking-[0.35em] text-accent">
                 Available for work
               </p>
-              <h1 className="max-w-4xl text-5xl font-black leading-[0.95] text-base-content sm:text-6xl xl:text-7xl">
-                Hello, I'm Shreya Mane
-              </h1>
-              <p className="max-w-2xl text-2xl font-semibold text-base-content/80">
-                {profileData.name} · {profileData.role}
+
+              <p className="max-w-2xl text-2xl font-semibold text-accent font-display">
+                {profileData.role}
               </p>
-              <p className="max-w-2xl text-lg leading-8 text-base-content/70">
+              <p className="max-w-2xl text-lg leading-8 text-ink-muted">
                 {profileData.tagline}
               </p>
             </div>
@@ -30,17 +28,15 @@ function Hero() {
             <div className="flex flex-wrap gap-4">
               <a
                 href={`#${SECTION_IDS.projects}`}
-                className="btn btn-primary rounded-full px-7"
+                className="btn bg-accent text-bg border-none hover:bg-accent/80 rounded-full px-7 font-medium"
               >
-                View Projects
-                <FaArrowRight />
+                View Projects &rarr;
               </a>
               <a
                 href={profileData.resumeLink}
-                className="btn btn-outline rounded-full px-7"
+                className="btn btn-outline border-white/20 text-ink hover:bg-white/10 hover:border-white/30 rounded-full px-7 font-medium"
               >
-                Resume
-                <FaDownload />
+                Resume &#x2B13;
               </a>
             </div>
 
@@ -55,10 +51,10 @@ function Hero() {
             <div className="grid gap-4 sm:grid-cols-3">
               {profileData.stats.map((stat) => (
                 <div key={stat.label} className="hero-stat">
-                  <p className="text-2xl font-black text-primary">
+                  <p className="text-2xl font-black font-display text-accent">
                     {stat.value}
                   </p>
-                  <p className="mt-2 text-sm uppercase tracking-[0.25em] text-base-content/60">
+                  <p className="mt-2 text-sm uppercase tracking-[0.25em] text-ink-muted/80">
                     {stat.label}
                   </p>
                 </div>
@@ -92,7 +88,7 @@ function Hero() {
                     <div className="hero-avatar-core">
                       <span>YN</span>
                     </div>
-                    <p className="mt-6 text-sm uppercase tracking-[0.35em] text-primary/70">
+                    <p className="mt-6 text-sm uppercase tracking-[0.35em] text-accent/70">
                       Portrait slot ready
                     </p>
                     <p className="mt-3 max-w-xs text-center text-sm leading-6 text-white/70">
@@ -110,10 +106,10 @@ function Hero() {
                 <FaTerminal />
               </span>
               <div>
-                <p className="text-xs uppercase tracking-[0.3em] text-primary/70">
+                <p className="text-xs uppercase tracking-[0.3em] text-accent/70">
                   Current focus
                 </p>
-                <p className="mt-2 text-sm leading-6 text-white/75">
+                <p className="mt-2 text-sm leading-6 text-ink-muted">
                   {profileData.intro}
                 </p>
               </div>
@@ -125,18 +121,18 @@ function Hero() {
               </span>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <p className="text-xs uppercase tracking-[0.3em] text-primary/70">
+                  <p className="text-xs uppercase tracking-[0.3em] text-accent/70">
                     Location
                   </p>
-                  <p className="mt-2 text-sm font-semibold text-white">
+                  <p className="mt-2 text-sm font-semibold text-ink">
                     {profileData.location}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs uppercase tracking-[0.3em] text-primary/70">
+                  <p className="text-xs uppercase tracking-[0.3em] text-accent/70">
                     Email
                   </p>
-                  <p className="mt-2 break-all text-sm font-semibold text-white">
+                  <p className="mt-2 break-all text-sm font-semibold text-ink">
                     {profileData.email}
                   </p>
                 </div>

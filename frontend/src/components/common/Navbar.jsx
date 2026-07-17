@@ -1,7 +1,6 @@
 import { useState } from "react";
 import navLinks from "../../data/navLinks";
 import profileData from "../../data/profileData";
-import ThemeToggle from "./ThemeToggle";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -19,7 +18,7 @@ function Navbar() {
       <div className="section-container">
         <div className="navbar surface-panel rounded-3xl px-4">
           <div className="navbar-start">
-            <a href="#home" className="text-xl font-black tracking-tight text-base-content">
+            <a href="#home" className="text-xl font-black tracking-tight text-ink font-display">
               {profileData.name}
             </a>
           </div>
@@ -28,7 +27,7 @@ function Navbar() {
             <ul className="menu menu-horizontal gap-1 px-1">
               {navLinks.map((link) => (
                 <li key={link.id}>
-                  <a href={`#${link.id}`} className="font-medium text-base-content/70 hover:text-primary">
+                  <a href={`#${link.id}`} className="font-medium text-ink-muted hover:text-accent">
                     {link.label}
                   </a>
                 </li>
@@ -37,17 +36,15 @@ function Navbar() {
           </div>
 
           <div className="navbar-end hidden gap-3 lg:flex">
-            <ThemeToggle />
-            <a href={profileData.resumeLink} className="btn btn-primary rounded-full">
+            <a href={profileData.resumeLink} className="btn bg-accent text-bg border-none hover:bg-accent/80 rounded-full font-medium">
               Resume
             </a>
           </div>
 
           <div className="navbar-end lg:hidden">
-            <ThemeToggle />
             <button
               type="button"
-              className="btn btn-ghost btn-circle ml-2"
+              className="btn btn-ghost btn-circle ml-2 text-ink"
               aria-label="Toggle menu"
               onClick={handleMenuToggle}
             >
@@ -68,13 +65,13 @@ function Navbar() {
             <ul className="menu gap-2">
               {navLinks.map((link) => (
                 <li key={link.id}>
-                  <a href={`#${link.id}`} onClick={handleMenuClose}>
+                  <a href={`#${link.id}`} className="text-ink hover:text-accent" onClick={handleMenuClose}>
                     {link.label}
                   </a>
                 </li>
               ))}
               <li>
-                <a href={profileData.resumeLink} className="btn btn-primary mt-2 rounded-full">
+                <a href={profileData.resumeLink} className="btn bg-accent text-bg border-none hover:bg-accent/80 mt-2 rounded-full">
                   Resume
                 </a>
               </li>

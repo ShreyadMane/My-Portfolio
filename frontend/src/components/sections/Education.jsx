@@ -1,11 +1,13 @@
 import educationData from "../../data/educationData";
 import { SECTION_IDS } from "../../utils/constants";
+import ScrollReveal from "../common/ScrollReveal";
 import TimelineCard from "../cards/TimelineCard";
 import SectionTitle from "../common/SectionTitle";
 
 function Education() {
   return (
     <section id={SECTION_IDS.education} className="section-shell">
+      <ScrollReveal variant="fade-left">
       <div className="section-container">
         <SectionTitle
           eyebrow="Education"
@@ -19,6 +21,7 @@ function Education() {
           ))}
         </div>
       </div>
+      </ScrollReveal>
     </section>
   );
 }

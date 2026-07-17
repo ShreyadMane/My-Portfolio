@@ -1,11 +1,13 @@
 import awardsData from "../../data/awardsData";
 import { SECTION_IDS } from "../../utils/constants";
+import ScrollReveal from "../common/ScrollReveal";
 import AwardCard from "../cards/AwardCard";
 import SectionTitle from "../common/SectionTitle";
 
 function Awards() {
   return (
     <section id={SECTION_IDS.awards} className="section-shell">
+      <ScrollReveal variant="fade-right">
       <div className="section-container">
         <SectionTitle
           eyebrow="Awards"
@@ -19,6 +21,7 @@ function Awards() {
           ))}
         </div>
       </div>
+      </ScrollReveal>
     </section>
   );
 }

@@ -1,11 +1,13 @@
 import leadershipData from "../../data/leadershipData";
 import { SECTION_IDS } from "../../utils/constants";
+import ScrollReveal from "../common/ScrollReveal";
 import TimelineCard from "../cards/TimelineCard";
 import SectionTitle from "../common/SectionTitle";
 
 function Leadership() {
   return (
     <section id={SECTION_IDS.leadership} className="section-shell">
+      <ScrollReveal variant="blur-in">
       <div className="section-container">
         <SectionTitle
           eyebrow="Leadership"
@@ -19,6 +21,7 @@ function Leadership() {
           ))}
         </div>
       </div>
+      </ScrollReveal>
     </section>
   );
 }

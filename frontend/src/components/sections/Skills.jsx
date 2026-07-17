@@ -1,11 +1,13 @@
 import skillsData from "../../data/skillsData";
 import { SECTION_IDS } from "../../utils/constants";
+import ScrollReveal from "../common/ScrollReveal";
 import SkillCard from "../cards/SkillCard";
 import SectionTitle from "../common/SectionTitle";
 
 function Skills() {
   return (
     <section id={SECTION_IDS.skills} className="section-shell">
+      <ScrollReveal>
       <div className="section-container">
         <SectionTitle
           eyebrow="Skills"
@@ -19,6 +21,7 @@ function Skills() {
           ))}
         </div>
       </div>
+      </ScrollReveal>
     </section>
   );
 }
